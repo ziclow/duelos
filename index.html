@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0b10" />
+  <title>Duelos Tournament</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0b10;--panel:#15151e;--panel2:#1b1b27;--line:#2b2b3b;--text:#f3f3f8;--muted:#a5a5b7;--purple:#9b75ff;--red:#ff526b;--green:#55df9b;--gold:#ffc95a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#221739 0,#0b0b10 48%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text)}
+    .wrap{width:min(920px,100%);margin:auto;padding:22px 15px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-weight:900;letter-spacing:.08em;font-size:13px;color:#c6b2ff}.live{font-size:12px;color:var(--green);border:1px solid #28553f;border-radius:30px;padding:7px 10px;background:#102119}
+    .hero{padding:24px 20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#1c172a,#14141c 70%);box-shadow:0 15px 45px #0004}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--purple);font-weight:800}.hero h1{font-size:clamp(28px,7vw,48px);line-height:1.03;margin:9px 0 10px}.hero p{color:var(--muted);margin:0;line-height:1.5}.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.prize{background:#101017;border:1px solid var(--line);border-radius:14px;text-align:center;padding:14px 8px}.prize .medal{font-size:21px}.prize strong{display:block;font-size:21px;margin:4px 0}.prize span{font-size:12px;color:var(--muted)}.first{border-color:#66502a}.first strong{color:var(--gold)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);text-align:center}.stat strong{display:block;font-size:24px}.stat span{color:var(--muted);font-size:12px}.bar{height:9px;background:#282836;border-radius:20px;overflow:hidden;margin:11px 0 4px}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--red));border-radius:20px;transition:width .3s}.section{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.section h2{margin:0 0 14px;font-size:19px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.field input{width:100%;background:#0d0d14;border:1px solid #343446;border-radius:11px;padding:13px;color:white;font-size:16px;outline:none}.field input:focus{border-color:var(--purple)}button{width:100%;border:0;border-radius:12px;padding:14px;margin-top:12px;background:linear-gradient(90deg,#8657ff,#b85cff);color:#fff;font-weight:800;font-size:15px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.notice{display:none;margin-top:12px;padding:12px;border-radius:12px;font-size:14px}.notice.show{display:block}.notice.ok{background:#10281c;color:#8ef1bd;border:1px solid #27553b}.notice.err{background:#2b1419;color:#ffb3be;border:1px solid #65303a}.notice.info{background:#201a2c;color:#d4c3ff;border:1px solid #493a65}.listhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.tabs{display:flex;gap:7px}.tab{font-size:12px;color:var(--muted);background:#232330;border:1px solid var(--line);padding:7px 10px;border-radius:20px}.tab.active{color:white;border-color:var(--purple);background:#302342}.playerlist{display:grid;gap:8px}.player{display:flex;align-items:center;gap:10px;padding:11px;border-radius:12px;background:#101017;border:1px solid #242431}.num{height:29px;width:29px;display:grid;place-items:center;border-radius:9px;background:#292333;color:#cbb6ff;font-weight:800;font-size:12px}.pname{font-weight:700;overflow-wrap:anywhere}.roblox{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.status{margin-left:auto;font-size:11px;color:var(--green);white-space:nowrap}.status.wait{color:var(--gold)}.empty{padding:16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.foot{text-align:center;color:#77778a;font-size:12px;margin-top:18px}.smallnote{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+    @media(max-width:520px){.wrap{padding:14px 12px 32px}.hero{padding:20px 16px}.prizes{gap:7px}.prize{padding:11px 4px}.prize strong{font-size:18px}.stats{gap:7px}.stat{padding:11px 6px}.stat strong{font-size:22px}.section{padding:15px}.formgrid{grid-template-columns:1fr}.listhead{align-items:flex-start;flex-direction:column;gap:10px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">DUELS // COMMUNITY CUP</div><div class="live" id="tstatus">● CARGANDO</div></div>
+  <header class="hero">
+    <div class="eyebrow">TORNEO ROBLOX · 1V1</div>
+    <h1>Duelos: Asesinos<br>vs Sheriff</h1>
+    <p>Demuestra lo que vales. Inscríbete, asegura tu plaza y pelea por el podio.</p>
+    <div class="prizes">
+      <div class="prize first"><div class="medal">🥇</div><strong>300 R$</strong><span>1.er lugar</span></div>
+      <div class="prize"><div class="medal">🥈</div><strong>100 R$</strong><span>2.º lugar</span></div>
+      <div class="prize"><div class="medal">🥉</div><strong>50 R$</strong><span>3.er lugar</span></div>
+    </div>
+  </header>
+  <div class="stats">
+    <div class="stat"><strong id="count">—/20</strong><span>Inscritos titulares</span></div>
+    <div class="stat"><strong id="left">—</strong><span>Cupos libres</span></div>
+    <div class="stat"><strong id="waitcount">—</strong><span>Lista de espera</span></div>
+  </div>
+  <div class="bar"><i id="progress"></i></div>
+  <section class="section">
+    <h2>⚔️ Inscríbete al torneo</h2>
+    <form id="signup">
+      <div class="formgrid">
+        <div class="field"><label for="display">Nickname para mostrar</label><input id="display" maxlength="30" minlength="2" placeholder="Tu nickname" autocomplete="nickname" required></div>
+        <div class="field"><label for="roblox">Usuario exacto de Roblox</label><input id="roblox" maxlength="20" minlength="3" placeholder="Username (sin @)" required autocapitalize="none" autocomplete="off"></div>
+      </div>
+      <button id="submit" type="submit">INSCRIBIRME</button>
+    </form>
+    <div id="notice" class="notice"></div>
+    <p class="smallnote">Revisa que tu usuario de Roblox esté escrito correctamente. Al inscribirte aceptas las reglas del organizador y que tu nickname/usuario aparezca en la lista pública de participantes.</p>
+  </section>
+  <section class="section">
+    <div class="listhead"><h2 style="margin:0">👥 Participantes</h2><div class="tabs"><span class="tab active">Titulares</span><span class="tab">Lista de espera</span></div></div>
+    <div id="players" class="playerlist"><div class="empty">Cargando participantes…</div></div>
+  </section>
+  <div class="foot">Torneo comunitario no afiliado oficialmente a Roblox.</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // ===== CONFIGURACION: reemplaza estos 2 valores por los de tu proyecto Supabase =====
+  const SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
+  const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_ANON_PUBLIC_KEY";
+  const TOURNAMENT_SLUG = "duelos-1";
+  // ============================================================================
+  const $ = (id) => document.getElementById(id);
+  const notice = (msg, type="info") => { const n=$("notice"); n.textContent=msg; n.className=`notice show ${type}`; };
+  let sb = null, tournament = null, registrations = [];
+  const configReady = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_URL.includes("PEGA_AQUI") && !SUPABASE_ANON_KEY.includes("PEGA_AQUI");
+  if(configReady){ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); loadData(); }
+  else { $("tstatus").textContent="● CONFIGURAR"; $("players").innerHTML='<div class="empty">Falta conectar Supabase. El administrador debe pegar la URL del proyecto y la clave pública en el código.</div>'; $("count").textContent="0/20"; $("left").textContent="20"; $("waitcount").textContent="0"; }
+  async function loadData(){
+    try{
+      const {data:t,error:te}=await sb.from("tournaments").select("id,title,capacity,status,prizes").eq("slug",TOURNAMENT_SLUG).single();
+      if(te) throw te; tournament=t;
+      const {data:r,error:re}=await sb.from("registrations").select("display_name,roblox_username,status,created_at").eq("tournament_id",t.id).order("created_at",{ascending:true});
+      if(re) throw re; registrations=r||[]; render();
+      $("tstatus").textContent=t.status==="open"?"● INSCRIPCIONES ABIERTAS":"● INSCRIPCIONES CERRADAS";
+      setTimeout(loadData,15000);
+    }catch(e){ console.error(e); $("tstatus").textContent="● ERROR DE CONEXIÓN"; $("players").innerHTML='<div class="empty">No pudimos cargar el torneo. Revisa la configuración de Supabase y las políticas de lectura.</div>'; }
+  }
+  function render(){
+    const cap=tournament.capacity||20, main=registrations.filter(x=>x.status==="registered"), wait=registrations.filter(x=>x.status==="waitlist");
+    $("count").textContent=`${main.length}/${cap}`; $("left").textContent=Math.max(0,cap-main.length); $("waitcount").textContent=wait.length; $("progress").style.width=Math.min(100,main.length/cap*100)+"%";
+    const list=[...main.map((p,i)=>({...p,number:i+1,wait:false})),...wait.map((p,i)=>({...p,number:i+1,wait:true}))];
+    if(!list.length){$("players").innerHTML='<div class="empty">Todavía no hay inscritos. ¡Sé el primero!</div>';return;}
+    $("players").innerHTML=list.map(p=>`<div class="player"><div class="num">${p.wait?'E'+p.number:p.number}</div><div><div class="pname">${esc(p.display_name)}</div><div class="roblox">@${esc(p.roblox_username)}</div></div><div class="status ${p.wait?'wait':''}">${p.wait?'Lista de espera':'Titular'}</div></div>`).join('');
+    const closed=tournament.status!=="open"; $("submit").disabled=closed; $("submit").textContent=closed?"INSCRIPCIONES CERRADAS":main.length>=cap?"INSCRIBIRME (LISTA DE ESPERA)":"INSCRIBIRME";
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  $("signup").addEventListener("submit",async e=>{
+    e.preventDefault(); if(!sb)return;
+    const d=$("display").value.trim(), r=$("roblox").value.trim(); if(d.length<2||r.length<3){notice("Revisa los datos: nickname (2+) y usuario Roblox (3+).","err");return;}
+    const btn=$("submit"); btn.disabled=true; btn.textContent="ENVIANDO…";
+    try{
+      const {data,error}=await sb.rpc("register_player",{p_slug:TOURNAMENT_SLUG,p_display_name:d,p_roblox_username:r}); if(error)throw error;
+      const result=Array.isArray(data)?data[0]:data;
+      if(result?.success){notice(result.message||"Inscripción exitosa", "ok"); $("signup").reset(); await refreshNow();}
+      else notice(result?.message||"No se pudo completar la inscripción.","err");
+    }catch(err){console.error(err);notice("Error al inscribirte. Puede que el usuario ya esté inscrito o haya un problema de conexión.","err");}
+    btn.disabled=false; btn.textContent=tournament?.status!=="open"?"INSCRIPCIONES CERRADAS":registrations.filter(x=>x.status==="registered").length>=(tournament?.capacity||20)?"INSCRIBIRME (LISTA DE ESPERA)":"INSCRIBIRME";
+  });
+  async function refreshNow(){const {data:t}=await sb.from("tournaments").select("id,title,capacity,status,prizes").eq("slug",TOURNAMENT_SLUG).single(); if(t)tournament=t; const {data:r}=await sb.from("registrations").select("display_name,roblox_username,status,created_at").eq("tournament_id",tournament.id).order("created_at",{ascending:true}); if(r){registrations=r;render();}}
+</script>
+</body>
+</html>
