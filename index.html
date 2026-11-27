@@ -1,3 +1,16 @@
+
+function getDeviceId() {
+    const key = "duels_tournament_device_id";
+
+    let deviceId = localStorage.getItem(key);
+
+    if (!deviceId) {
+        deviceId = crypto.randomUUID();
+        localStorage.setItem(key, deviceId);
+    }
+
+    return deviceId;
+}
 <!doctype html>
 <html lang="es">
 <head>
@@ -34,7 +47,20 @@ async function loadPublic(){try{const {data:t,error:te}=await sb.from("tournamen
 function renderPublic(){let active=registrations.filter(p=>p.status==="registered"),wait=registrations.filter(p=>p.status==="waitlist");let cap=tournament?.capacity||20;$("count").textContent=`${active.length}/${cap}`;$('slots').textContent=Math.max(0,cap-active.length);$('waitCount').textContent=wait.length;$('progress').style.width=Math.min(100,active.length/cap*100)+'%';$('signupBtn').disabled=tournament.status!=="open";$('signupBtn').textContent=tournament.status!=="open"?"INSCRIPCIONES CERRADAS":active.length>=cap?"INSCRIBIRME · LISTA DE ESPERA":"INSCRIBIRME";const list=currentList==="registered"?active:wait;if(!list.length){$('players').innerHTML=`<div class="empty">${currentList==='registered'?'Todavía no hay inscritos. ¡Sé el primero!':'Lista de espera vacía.'}</div>`;return;}$('players').innerHTML=list.map((p,i)=>`<div class="player"><div class="num">${currentList==='waitlist'?'E'+(i+1):i+1}</div><div><div class="pname">${escapeHtml(p.display_name)}</div><div class="handle">@${escapeHtml(p.roblox_username)}</div></div><div class="tag ${currentList==='waitlist'?'wait':''}">${currentList==='waitlist'?'Suplente':'Titular'}</div></div>`).join('');}
 function renderPublicMatches(){if(!matches.length){$('publicMatches').innerHTML='<div class="empty">El torneo aún no ha comenzado.</div>';return;}let playable=matches.filter(m=>m.match_type==='main'&&m.player2_id);let rounds=[...new Set(playable.map(m=>m.round_number))].sort((a,b)=>a-b);let names=Object.fromEntries(registrations.map(r=>[r.id,r.display_name]));$('publicMatches').innerHTML=rounds.map(n=>{let ms=playable.filter(m=>m.round_number===n);return `<div class="card" style="padding:13px"><h3 style="margin:0 0 10px;color:#cbb7ff">${escapeHtml(ms[0]?.round_name||'Ronda')}</h3>${ms.map(m=>matchText(m,names)).join('')}</div>`}).join('')+matches.filter(m=>m.match_type==='third').map(m=>`<div class="card" style="padding:13px"><h3 style="color:#e7bc58;margin:0 0 9px">🥉 Tercer puesto</h3>${matchText(m,names)}</div>`).join('');}
 function matchText(m,names){const p1=names[m.player1_id]||'Por definir',p2=names[m.player2_id]||'Por definir',winner=names[m.winner_id];return `<div class="match" style="margin:7px 0"><div class="match-head"><span class="match-title">Duelo ${m.match_number}</span><span class="match-state">${m.status==='completed'?'Finalizado':'Pendiente'}</span></div><div class="match-players"><div>${escapeHtml(p1)} ${m.winner_id===m.player1_id?'🏆':''}</div><div class="versus">VS</div><div>${escapeHtml(p2)} ${m.winner_id===m.player2_id?'🏆':''}</div>${winner?`<div class="winner">Ganador: ${escapeHtml(winner)}</div>`:''}</div></div>`;}
-$('signup').addEventListener('submit',async e=>{e.preventDefault();let d=$('display').value.trim(),r=$('roblox').value.trim();if(d.length<2||r.length<3){showNotice('notice','Completa nickname y usuario Roblox correctamente.','err');return;}let b=$('signupBtn');b.disabled=true;b.textContent='ENVIANDO…';try{const {data,error}=await sb.rpc('register_player',{p_slug:TOURNAMENT_SLUG,p_display_name:d,p_roblox_username:r});if(error)throw error;let result=Array.isArray(data)?data[0]:data;if(result?.success){showNotice('notice',result.message||'¡Inscripción exitosa!','ok');$('signup').reset();await loadPublic();}else showNotice('notice',result?.message||'No se pudo registrar.','err');}catch(err){console.error(err);showNotice('notice','Error al inscribirte. Revisa conexión o si el usuario ya está registrado.','err');}finally{b.disabled=tournament?.status!=='open';b.textContent=tournament?.status!=='open'?'INSCRIPCIONES CERRADAS':registrations.filter(x=>x.status==='registered').length>=(tournament?.capacity||20)?'INSCRIBIRME · LISTA DE ESPERA':'INSCRIBIRME';}});
+$('signup').addEventListener('submit',async e=>{e.preventDefault();let d=$('display').value.trim(),r=$('roblox').value.trim();if(d.length<2||r.length<3){showNotice('notice','Completa nickname y usuario Roblox correctamente.','err');return;}let b=$('signupBtn');b.disabled=true;b.textContent='ENVIANDO…';try{const {data,error}=await 
+function getDeviceId() {
+    const key = "duels_tournament_device_id";
+
+    let deviceId = localStorage.getItem(key);
+
+    if (!deviceId) {
+        deviceId = crypto.randomUUID();
+        localStorage.setItem(key, deviceId);
+    }
+
+    return deviceId;
+}
+if(error)throw error;let result=Array.isArray(data)?data[0]:data;if(result?.success){showNotice('notice',result.message||'¡Inscripción exitosa!','ok');$('signup').reset();await loadPublic();}else showNotice('notice',result?.message||'No se pudo registrar.','err');}catch(err){console.error(err);showNotice('notice','Error al inscribirte. Revisa conexión o si el usuario ya está registrado.','err');}finally{b.disabled=tournament?.status!=='open';b.textContent=tournament?.status!=='open'?'INSCRIPCIONES CERRADAS':registrations.filter(x=>x.status==='registered').length>=(tournament?.capacity||20)?'INSCRIBIRME · LISTA DE ESPERA':'INSCRIBIRME';}});
 document.querySelectorAll('[data-list]').forEach(btn=>btn.addEventListener('click',()=>{currentList=btn.dataset.list;document.querySelectorAll('[data-list]').forEach(b=>b.classList.toggle('active',b===btn));renderPublic();}));
 async function getMatches(){if(!tournament)return;const {data,error}=await sb.from('matches').select('*').eq('tournament_id',tournament.id).order('round_number').order('match_number');if(error)throw error;matches=data||[];renderPublicMatches();renderAdminMatches();}
 async function adminRPC(fn,args={}){let {data,error}=await sb.rpc(fn,args);if(error)throw error;return data;}
