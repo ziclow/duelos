@@ -1,0 +1,48 @@
+DUELS COMMUNITY CUP - INSTALACION DESDE CELULAR
+
+ARCHIVOS
+- index.html: página pública, inscripción, lista de participantes, vista de llaves y panel de administrador.
+- setup_torneo.sql: migración SQL para crear la tabla de matches, permisos y RPCs de administrador.
+
+ANTES DE SUBIR
+El index.html contiene el Project URL y la Publishable key pública que proporcionaste. No incluye la secret/service_role key.\n
+PASO 1 - SUPABASE SQL
+1. Abre Supabase > proyecto > SQL Editor > New query.
+2. Abre setup_torneo.sql, copia TODO su contenido, pégalo en la query y toca Run.
+3. Si hay error, para y consulta el error; no sigas con los pasos.
+
+PASO 2 - SUBIR index.html A GITHUB
+1. Abre el repositorio Duelos-torneo en GitHub.
+2. Reemplaza el index.html actual por este archivo (en el repositorio, Add file > Upload files, selecciona el index.html descargado; si GitHub no permite reemplazar por ese camino, abre el index.html existente, Edit y reemplaza todo su contenido por el archivo completo).
+3. Confirma/Commit changes a la rama main.
+4. Abre Settings > Pages y espera a que el deploy termine. Entra en Visit site.
+
+PASO 3 - CREAR CUENTA ADMIN
+1. Abre tu página publicada, baja a Panel de organizador.
+2. Introduce el correo que quieres usar para administración y una contraseña propia.
+3. Toca CREAR CUENTA ADMIN.
+4. Si Supabase pide verificación de correo, confirma el correo y vuelve a la web para Iniciar sesión.
+
+PASO 4 - AUTORIZAR TU UID (IMPORTANTE, ES LO QUE PROTEGE EL PANEL)
+1. En Supabase abre Authentication > Users.
+2. Encuentra la cuenta que acabas de crear. Copia su User UID/ID (UUID, no el email).
+3. En SQL Editor ejecuta este comando, reemplazando UUID_AQUI por el UID:
+
+insert into public.tournament_admins (user_id)
+values ('UUID_AQUI');
+
+4. Regresa a la página, inicia sesión. Debería mostrar Admin autorizado.
+
+ADMIN
+- Cerrar inscripciones: cierra el registro.
+- Sortear e iniciar: mezcla los titulares, genera ronda preliminar y byes según cantidad; los suplentes (waitlist) no se incluyen.
+- Elige el ganador de cada duelo y confirma. Cuando toda la ronda se completa, se generan los duelos de la siguiente.
+- Al llegar a semifinales, al completar los resultados se genera Final y Tercer puesto.
+
+NOTAS
+- No uses la Secret key/service_role key en index.html.
+- La clave publishable puede estar en el navegador; la seguridad se aplica mediante RLS y RPCs protegidas.
+- El panel requiere una cuenta Supabase Auth autorizada por UID en tournament_admins.
+- Antes del torneo real, prueba con 2-4 cuentas/inscripciones y verifica los resultados.
+- El código crea un torneo 1v1 de eliminación directa; la lista de espera no se incluye en el sorteo.
+- Si haces una prueba y quieres limpiar inscripciones, elimina SOLO las filas de prueba en public.registrations antes de iniciar torneo.
